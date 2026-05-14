@@ -14,7 +14,7 @@ class HubSpotServiceProvider extends ServiceProvider
 		//Bind the HubSpot wrapper class
 		$this->app->bind('Rossjcooper\LaravelHubSpot\HubSpot', function ($app) {
 			if (env('HUBSPOT_USE_OAUTH2', config('hubspot.use_oauth2'))) {
-				return HubSpot::createWithOAuth2Token(
+				return HubSpot::createWithAccessToken(
 					env('HUBSPOT_API_KEY', config('hubspot.api_key')),
 					null,
 					config('hubspot.client_options', [])
